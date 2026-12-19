@@ -95,7 +95,7 @@ echo "userdata    : $([ "$ROOTFS" = 1 ] && echo 'WILL BE FLASHED (DATA WIPED)' |
 echo "vbmeta      : $([ "$SKIP_VBMETA" = 1 ] && echo skipped || echo 'stock HyperOS vbmeta with verity/verification disabled')"
 echo
 echo "commands:"
-printf '  %s\n' "$CMD" | sed '/^  $/d'
+printf '%s\n' "$CMD" | sed '/^$/d; s/^/  /'
 echo
 
 if [ "$DRY" = 1 ]; then echo "dry-run only; nothing flashed."; exit 0; fi
