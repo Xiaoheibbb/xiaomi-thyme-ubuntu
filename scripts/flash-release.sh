@@ -67,8 +67,8 @@ VBMETA_SYSTEM="$DIR/vbmeta_system.img"
 ROOTFS_IMG="$DIR/rootfs.simg"
 
 for f in "$BOOT" "$VBOOT" "$DTBO"; do [ -f "$f" ] || { echo "missing $f" >&2; exit 1; }; done
-if [ "$ROOTFS" = 1 ]; then
-	[ -f "$ROOTFS_IMG" ] || { echo "missing $ROOTFS_IMG — reassemble rootfs parts first (see FLASHING.md)" >&2; exit 1; }
+if [ "$ROOTFS" = 1 ] && [ "$DRY" != 1 ]; then
+	[ -f "$ROOTFS_IMG" ] || { echo "missing $ROOTFS_IMG — run: zstd -d -T0 -o rootfs.simg rootfs.simg.zst" >&2; exit 1; }
 fi
 
 CMD=""
