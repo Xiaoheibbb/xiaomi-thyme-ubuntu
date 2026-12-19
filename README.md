@@ -51,7 +51,7 @@
 
 ```sh
 # 1) 解压 rootfs 分卷（Release 资产）
-cat rootfs.simg.zst.part-* | zstd -d -T0 -o rootfs.simg
+zstd -d -T0 -o rootfs.simg rootfs.simg.zst
 sha256sum -c SHA256SUMS
 
 # 2) 进入 fastboot（关机后 音量下+电源），检查设备

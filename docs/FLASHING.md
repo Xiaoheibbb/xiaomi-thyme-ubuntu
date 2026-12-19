@@ -43,9 +43,7 @@ vendor_boot.img              稳定 vendor_boot（boost4500：CS35L41 BOOST4500�
 dtbo.img                     no-op DTBO（2c20ae50…）
 vbmeta.img                   HyperOS 2.0.206 原始 vbmeta（刷入时关闭 verity/verification）
 vbmeta_system.img            HyperOS 2.0.206 原始 vbmeta_system
-rootfs.simg.zst.part-aa      rootfs sparse 镜像 zstd 压缩分卷（多卷）
-rootfs.simg.zst.part-ab
-...
+rootfs.simg.zst              rootfs sparse 镜像 zstd 压缩（约 1.5GB）
 SHA256SUMS                   所有文件校验（刷前必查）
 flash.sh                     一键刷入脚本
 FLASHING.md                  本文件
@@ -54,14 +52,13 @@ experimental/boot-sensors.img          实验性传感器内核（sensors-heap4�
 experimental/vendor_boot-sensors.img   实验性传感器 vendor_boot（sensorpower）
 ```
 
-> **镜像很大**（rootfs sparse 约 4.4GB，压缩后分卷）；GitHub Release 单文件限制 2GB，所以 rootfs 会按 1.8GB 左右分卷。
+> **镜像很大**（rootfs sparse 约 4.4GB，zstd 压缩后约 1.5GB）；GitHub Release 单文件限制 2GB，所以压缩后单文件即可放 Release。
 
 ### 2.1 解压 rootfs 分卷
 
 ```sh
 # 在解压后的 release 目录里
-cat rootfs.simg.zst.part-* | zstd -d -T0 -o rootfs.simg
-# 如果分卷命名是 .zst.part-aa 等，同样用通配符按字典序拼接
+zstd -d -T0 -o rootfs.simg rootfs.simg.zst
 sha256sum -c SHA256SUMS
 ```
 

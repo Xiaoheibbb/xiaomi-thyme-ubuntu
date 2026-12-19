@@ -197,16 +197,14 @@ cp images/boot-thyme-sensors-heap4.img       "$REL/experimental/boot-sensors.img
 cp images/vendor-boot-thyme-sensorpower-96m.img "$REL/experimental/vendor_boot-sensors.img"
 cp scripts/flash-release.sh                  "$REL/flash.sh"
 cp docs/FLASHING.md docs/KNOWN-ISSUES.md     "$REL/"
-# rootfs：zstd 压缩 + 1.8GB 分卷（GitHub Release 单文件 <2GB）
+# rootfs：zstd 压缩（~4.4GB sparse → ~1.5GB；GitHub Release 单文件 <2GB，无需分卷）
 zstd -T0 -3 -o "$REL/rootfs.simg.zst" images/xiaomi-thyme-ubuntu-v1.0.simg
-split -b 1800M -d -a 2 "$REL/rootfs.simg.zst" "$REL/rootfs.simg.zst.part-"
-rm -f "$REL/rootfs.simg.zst"
 (cd "$REL" && sha256sum boot.img vendor_boot.img dtbo.img vbmeta.img vbmeta_system.img \
-    experimental/*.img rootfs.simg.zst.part-* flash.sh > SHA256SUMS)
+    experimental/*.img rootfs.simg.zst flash.sh enable-sensors-experimental.sh README.md FLASHING.md KNOWN-ISSUES.md > SHA256SUMS)
 ```
 
-> GitHub Release 单资产上限 2GB，所以 rootfs 分卷；用户用
-> `cat rootfs.simg.zst.part-* | zstd -d -T0 -o rootfs.simg` 还原。
+> GitHub Release 单资产上限 2GB；本镜像 zstd 压缩后约 1.5GB，可单文件上传。用户用
+> `zstd -d -T0 -o rootfs.simg rootfs.simg.zst` 还原。
 > `vbmeta.img`/`vbmeta_system.img` 来自原厂 HyperOS 2.0.206；若你不想分发原厂镜像，可只发
 > boot/vendor_boot/dtbo/rootfs，让用户用自己设备的同版本 vbmeta（刷入时同样要 `--disable-verity --disable-verification`）。
 
