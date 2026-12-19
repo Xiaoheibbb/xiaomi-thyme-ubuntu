@@ -5,7 +5,7 @@
 
 > **状态（v1.0.0，2026-12-20）**：显示/触控/扬声器/摄像头/WiFi/蓝牙/USB/OTG/电池/挂起已真机验证；
 > **陀螺仪+加速度尚未修好**（见 [KNOWN-ISSUES](docs/KNOWN-ISSUES.md)）；**GPU 跑“毒蘑菇”基准仍很慢**（已定位为重度片元着色器把 Adreno 650 跑满，不是频率/配置错误）。
-> 本仓库为源码、脚本、补丁、overlay 与文档；**可刷镜像在 GitHub Releases**。
+> 本仓库：<https://github.com/Xiaoheibbb/xiaomi-thyme-ubuntu> · **可刷镜像在 [Releases v1.0.0](https://github.com/Xiaoheibbb/xiaomi-thyme-ubuntu/releases/tag/v1.0.0)**。
 >
 > 本仓库不含任何个人数据、WiFi 密码、SSH 私钥或浏览器配置；镜像已清理主机密钥/machine-id/用户主目录，首次开机会重新生成 SSH host key。
 
@@ -101,6 +101,12 @@ patches/ipa-sm8250/       IPA/基带相关历史补丁（延后项）
 configs/                  内核 .config、rootfs 包列表
 release/                  本地构建产物/发布素材（gitignore；不提交）
 ```
+
+## 🔗 链接
+
+- 仓库：<https://github.com/Xiaoheibbb/xiaomi-thyme-ubuntu>
+- Release / 镜像下载：<https://github.com/Xiaoheibbb/xiaomi-thyme-ubuntu/releases/tag/v1.0.0>
+- 问题反馈：<https://github.com/Xiaoheibbb/xiaomi-thyme-ubuntu/issues>
 
 ## 📜 许可与声明
 
