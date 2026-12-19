@@ -1,0 +1,25 @@
+#!/bin/sh
+# Capture one full-resolution still with the Xiaomi Mi 10S main camera (S5KHMX)
+# using the libcamera v0.7 `cam` tool. Saves JPEG under ~/Pictures/Thyme/.
+# Usage: thyme-camera-capture [camera-index]   (3=main S5KHMX, 1=ultrawide, 2=front)
+CAM="${1:-3}"
+export LD_LIBRARY_PATH=/opt/thyme-camera-focus-color/lib
+export PATH=/opt/thyme-camera-focus-color/bin:$PATH
+D="$HOME/Pictures/Thyme"
+mkdir -p "$D"
+BASE="$D/thyme-$(date +%Y%m%d-%H%M%S)"
+cam -c "$CAM" --capture=1 --file="$BASE.ppm" >/tmp/thyme-camera-capture.log 2>&1 || {
+	notify-send "相机" "拍照失败，详见 /tmp/thyme-camera-capture.log" 2>/dev/null
+	exit 1
+}
+python3 - "$BASE" <<'PY'
+import sys, os
+from PIL import Image
+base=sys.argv[1]
+im=Image.open(base+'.ppm')
+im.save(base+'.jpg', quality=92)
+try: os.unlink(base+'.ppm')
+except OSError: pass
+print(base+'.jpg')
+PY
+notify-send "相机" "已保存到 ~/Pictures/Thyme/$(basename "$BASE").jpg" 2>/dev/null || true

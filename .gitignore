@@ -1,0 +1,26 @@
+# build artifacts / large images / proprietary blobs / private data
+release/
+images/
+rootfs/
+firmware/
+build/
+downloads/
+out/
+backups/
+secrets/
+logs/
+.work/
+src/linux-thyme-mainline/
+src/template-Image
+*.ext4
+*.simg
+*.img
+*.tar.gz
+*.ko
+*.o
+*.pyc
+__pycache__/
+*.log
+# local release assets
+*.zst
+*.zst.part-*

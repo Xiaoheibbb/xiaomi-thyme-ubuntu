@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Thyme volume init
+Comment=Set speaker route (ASP+CS35L41), 16/780 gain and unmute at login
+Exec=sh -c 'amixer -c 0 cset name="L PCM Source" 0; amixer -c 0 cset name="R PCM Source" 0; amixer -c 0 cset name="L DSP RX1 Source" 1; amixer -c 0 cset name="R DSP RX1 Source" 1; amixer -c 0 cset name="L DSP1 Firmware" 9; amixer -c 0 cset name="R DSP1 Firmware" 9; amixer -c 0 cset name="L Analog PCM Volume" 16; amixer -c 0 cset name="R Analog PCM Volume" 16; amixer -c 0 cset name="L Digital PCM Volume" 780; amixer -c 0 cset name="R Digital PCM Volume" 780; wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ 2.0'
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

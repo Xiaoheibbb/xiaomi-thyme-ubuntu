@@ -1,0 +1,14 @@
+[Unit]
+Description=Thyme audio routing (CS35L41 speaker + va_macro race fallback)
+After=local-fs.target
+Before=gdm.service display-manager.service
+Wants=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/thyme-audio-boot.sh
+TimeoutStartSec=120
+
+[Install]
+WantedBy=graphical.target

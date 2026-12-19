@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=拍照 (主摄 S5KHMX)
+Comment=Capture a full-resolution still with the main camera
+Exec=/usr/local/bin/thyme-camera-capture 3
+Icon=camera-photo
+Terminal=false
+Categories=Graphics;Photography;

@@ -1,0 +1,12 @@
+[Unit]
+Description=Thyme panel control display init (CABC+BCTRL = 0x24)
+After=systemd-udev-trigger.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/thyme-display-init
+
+[Install]
+WantedBy=multi-user.target

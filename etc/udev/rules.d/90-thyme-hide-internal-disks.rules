@@ -1,0 +1,4 @@
+# Hide all internal UFS/LUN partitions (sda*) from udisks2 so GNOME Shell's
+# dock does not show dozens of "xx MB 卷" disk icons. USB storage (sdb/sdc)
+# and optical/removable media remain visible/auto-mountable.
+SUBSYSTEM=="block", KERNEL=="sda*", ENV{UDISKS_IGNORE}="1"

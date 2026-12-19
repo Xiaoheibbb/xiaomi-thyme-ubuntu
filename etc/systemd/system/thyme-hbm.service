@@ -1,0 +1,12 @@
+[Unit]
+Description=Thyme panel HBM init (after GNOME session is up)
+After=display-manager.service graphical.target
+Wants=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/thyme-hbm-init
+
+[Install]
+WantedBy=graphical.target

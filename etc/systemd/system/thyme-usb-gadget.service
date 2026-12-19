@@ -1,0 +1,15 @@
+[Unit]
+Description=Thyme USB gadget (ACM console + ECM network)
+DefaultDependencies=no
+After=sys-kernel-config.mount
+Before=sysinit.target network-pre.target getty@ttyGS0.service thyme-usb-net.service
+Wants=sys-kernel-config.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/thyme-usb-gadget.sh
+TimeoutStartSec=45
+
+[Install]
+WantedBy=sysinit.target

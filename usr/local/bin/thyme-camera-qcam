@@ -1,0 +1,6 @@
+#!/bin/sh
+# Live camera preview + capture using libcamera qcam (Qt renderer; works on freedreno).
+# Main camera (S5KHMX) by default; pass another libcamera id to override.
+export LD_LIBRARY_PATH=/opt/thyme-camera-focus-color/lib
+ID="${1:-/base/soc@0/cci@ac4f000/i2c-bus@1/camera@3d}"
+exec /opt/thyme-camera-focus-color/bin/qcam -r qt -c "$ID"

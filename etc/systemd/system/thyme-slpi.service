@@ -1,0 +1,13 @@
+[Unit]
+Description=Thyme SLPI sensor core (start after rootfs/firmware is available)
+After=local-fs.target
+Before=thyme-sensors.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo start > /sys/class/remoteproc/remoteproc0/state'
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

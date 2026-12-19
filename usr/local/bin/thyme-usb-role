@@ -1,0 +1,18 @@
+#!/bin/sh
+# Switch the Thyme USB-C port between host (OTG keyboard/mouse/USB hub) and
+# device (USB gadget: ACM console + ECM network) roles.
+# Usage: thyme-usb-role host|device   (needs root; installed with sudoers rule)
+ROLE=/sys/class/usb_role/a600000.usb-role-switch/role
+case "$1" in
+  host|device) ;;
+  *) echo "usage: $0 host|device" >&2; exit 2 ;;
+esac
+echo "$1" > "$ROLE" || exit 1
+sleep 1
+echo "usb role: $(cat "$ROLE")"
+if [ "$1" = host ]; then
+  echo "OTG host mode: USB-C data port is now a host; USB gadget/SSH over USB is off (use WiFi)."
+  echo "Note: Mi 10S is USB 2.0 only — no DisplayPort/video output."
+else
+  echo "USB device mode: gadget console/network restored (10.55.0.1)."
+fi

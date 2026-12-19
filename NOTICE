@@ -1,0 +1,21 @@
+NOTICE / Third-party components
+
+This repository contains scripts, documentation, overlay files and patches for
+running Ubuntu 24.04 GNOME on the Xiaomi 10S (thyme, SM8250-AC).
+
+- Linux kernel: based on Linux 7.2-rc5, GPL-2.0. Modified files are provided
+  under patches/kernel/ for GPL compliance; kernel sources are available from
+  the upstream Linux project and the project's build tree.
+- hexagonrpcd: upstream project "hexagonrpc" (version 0.5.0), see
+  hexagonrpcd/COPYING and hexagonrpcd/README.md. Our modifications are in
+  hexagonrpcd/ and are released under the same upstream license.
+- libcamera, Mesa, freedreno, Turnip, Ubuntu 24.04, GNOME, Firefox, and other
+  packages remain under their respective licenses.
+- Xiaomi HyperOS / Qualcomm / Cirrus Logic / other firmware, vendor libraries,
+  and stock ROM images are NOT included in this repository. Release images
+  include firmware/vendor files extracted from the author's own device / stock
+  ROM; they remain the property of their respective rights holders and are
+  provided only for personal device modification/research. If you are a rights
+  holder and want content removed, please open an issue.
+- This project is not affiliated with, endorsed by, or supported by Xiaomi,
+  Qualcomm, Ubuntu/Canonical, Cirrus Logic, or any other vendor. No warranty.

@@ -1,0 +1,2 @@
+# Allow the desktop user to toggle USB host/device role without a password.
+thyme ALL=(root) NOPASSWD: /usr/local/bin/thyme-usb-role

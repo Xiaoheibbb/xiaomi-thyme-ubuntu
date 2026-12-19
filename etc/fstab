@@ -1,0 +1,1 @@
+configfs /sys/kernel/config configfs defaults 0 0

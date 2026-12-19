@@ -1,0 +1,15 @@
+[Unit]
+Description=Thyme USB ECM network (usb0 10.55.0.1 + DHCP)
+After=thyme-usb-gadget.service
+Wants=thyme-usb-gadget.service
+Before=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/thyme-usb-net.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+# Second batch: diagnostics, GPU/3D tests, SSH client, misc tools
+procps
+psmisc
+tzdata
+openssh-client
+rsync
+tmux
+less
+file
+dnsutils
+netcat-openbsd
+strace
+lsof
+pciutils
+i2c-tools
+v4l-utils
+imagemagick
+x11-apps
+mesa-utils-bin
+mesa-vulkan-drivers
+vulkan-tools
+glmark2-es2-x11
+glmark2-x11

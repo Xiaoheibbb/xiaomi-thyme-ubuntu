@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=相机预览 (qcam 主摄)
+Comment=Live camera preview and capture (libcamera qcam, Qt renderer)
+Exec=/usr/local/bin/thyme-camera-qcam
+Icon=camera-web
+Terminal=false
+Categories=Graphics;Photography;

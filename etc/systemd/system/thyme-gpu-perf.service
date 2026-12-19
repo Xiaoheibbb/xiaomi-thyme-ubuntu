@@ -1,0 +1,11 @@
+[Unit]
+Description=Thyme GPU performance lock (Adreno 650 at max 670MHz)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'D=/sys/class/devfreq/3d00000.gpu; echo 670000000 > $D/min_freq; echo 670000000 > $D/max_freq; echo 670000000 > $D/userspace/set_freq 2>/dev/null || true'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

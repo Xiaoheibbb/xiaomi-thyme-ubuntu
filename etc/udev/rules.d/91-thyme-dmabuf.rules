@@ -1,0 +1,5 @@
+# libcamera software ISP (CPU debayer) needs a dma-buf provider; by default
+# /dev/dma_heap/* is root-only and /dev/udmabuf is root:kvm, so the desktop
+# user (thyme, group video) cannot use qcam/camera preview.
+SUBSYSTEM=="dma_heap", GROUP="video", MODE="0660"
+SUBSYSTEM=="misc", KERNEL=="udmabuf", GROUP="video", MODE="0660"

@@ -1,0 +1,17 @@
+#!/bin/bash
+# User-session audio init: max clean-ish stock CS35L41 mix (Analog 20 + Digital 913
+# + BOOST4500 DT) and default sink/mic volumes. Verified louder & clean by user.
+for c in "L PCM Source:0" "R PCM Source:0" "L DSP RX1 Source:1" "R DSP RX1 Source:1" \
+	"L DSP1 Firmware:9" "R DSP1 Firmware:9" "L DSP1 Preload Switch:on" "R DSP1 Preload Switch:on" \
+	"L DRE Switch:on" "R DRE Switch:on" "L Analog PCM Volume:16" "R Analog PCM Volume:16" \
+	"L Digital PCM Volume:780" "R Digital PCM Volume:780"; do
+	n=${c%:*}; v=${c##*:}
+	amixer -c 0 cset name="$n" "$v" >/dev/null 2>&1 || true
+done
+export XDG_RUNTIME_DIR=/run/user/1000
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+SINK=$(wpctl status 2>&1 | grep 'Built-in Audio' | grep -oE '[0-9]+\.' | head -1 | tr -d .)
+[ -n "$SINK" ] && wpctl set-default "$SINK" >/dev/null 2>&1 || true
+wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 >/dev/null 2>&1 || true
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0 >/dev/null 2>&1 || true
+wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 2.0 >/dev/null 2>&1 || true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=USB 主机模式 (OTG 键鼠)
+Comment=Switch USB-C to host mode for USB keyboard/mouse/hub
+Exec=sudo /usr/local/bin/thyme-usb-role host
+Icon=computer
+Terminal=false
+Categories=Settings;HardwareSettings;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=USB 设备模式 (充电/USB 网)
+Comment=Switch USB-C back to gadget mode
+Exec=sudo /usr/local/bin/thyme-usb-role device
+Icon=computer
+Terminal=false
+Categories=Settings;HardwareSettings;

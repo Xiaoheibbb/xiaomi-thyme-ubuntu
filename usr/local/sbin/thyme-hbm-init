@@ -1,0 +1,16 @@
+#!/bin/sh
+# Apply HBM 800 nit after the GNOME session/panel are up (root, started by
+# thyme-hbm.service after display-manager).
+D=/sys/devices/platform/soc@0/ae00000.display-subsystem/ae94000.dsi/ae94000.dsi.0
+i=0
+while [ "$i" -lt 40 ]; do
+	pgrep -x gnome-shell >/dev/null 2>&1 && break
+	i=$((i + 1))
+	sleep 0.5
+done
+sleep 2
+echo 0 > /sys/class/graphics/fb0/blank 2>/dev/null || true
+echo 0x28 > "$D/ctl_display" 2>/dev/null || true
+echo 0 > "$D/hbm_mode" 2>/dev/null || true
+sleep 0.2
+echo 1 > "$D/hbm_mode" 2>/dev/null || true

@@ -1,0 +1,19 @@
+[Unit]
+Description=Thyme hexagonrpcd for SLPI (SDSP) HexagonFS
+After=thyme-slpi.service
+Requires=thyme-slpi.service
+Before=iio-sensor-proxy.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# /dev/fastrpc-sdsp appears only after SLPI/glink/fastrpc probes.
+ExecStartPre=/bin/sh -c 'i=0; while [ "$i" -lt 100 ]; do [ -e /dev/fastrpc-sdsp ] && exit 0; i=$((i+1)); sleep 0.5; done; echo "fastrpc-sdsp did not appear" >&2; exit 1'
+ExecStart=/usr/bin/stdbuf -o0 /usr/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /usr/share/qcom/sm8250/Xiaomi/thyme
+StandardOutput=append:/run/thyme-hex.log
+StandardError=append:/run/thyme-hex.log
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

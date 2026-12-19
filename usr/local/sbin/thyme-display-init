@@ -1,0 +1,16 @@
+#!/bin/sh
+# Early panel init only: 0x53=0x28 (vendor dimming on). HBM is applied later by
+# thyme-hbm-init from the GNOME session, because writing HBM before the first
+# modeset/DPMS left a cold boot with fb0 blanked and a black panel.
+D=/sys/devices/platform/soc@0/ae00000.display-subsystem/ae94000.dsi/ae94000.dsi.0
+i=0
+while [ "$i" -lt 60 ]; do
+	if [ -w "$D/ctl_display" ]; then
+		echo 0x28 > "$D/ctl_display" 2>/dev/null || true
+		echo 0 > /sys/class/graphics/fb0/blank 2>/dev/null || true
+		exit 0
+	fi
+	i=$((i + 1))
+	sleep 0.1
+done
+exit 0
